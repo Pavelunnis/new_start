@@ -33,6 +33,12 @@ def add_shifts(shifts):
     if not (1 <= hours <= 12):
         print("Должно быть в диапазоне 1-12")
         return
+    if day in shifts:
+        print(f"на {day} уже есть смена ({shifts[day]} ч. Ты точно хочешь её изменить (да/нет)")
+        confirm = input().strip().lower()
+        if confirm != "да":
+            print("Смена не изменена")
+            return
     shifts[day] = hours
     print(f"Смена на {hours} часов добавлена ({day})")
 
