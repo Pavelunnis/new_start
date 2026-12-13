@@ -26,9 +26,24 @@ def parse_hours(text):
 
 
 def add_shifts(shifts):
+    valid_days = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
+    suggestions = []
     day = input("Введите день ")
     text = input("Введите сколько часов в смене ")
     day = day.strip().lower()
+    for correct_day in valid_days:
+        if day.startswith(correct_day[:2]):   # если первые 2 буквы совпадают
+            suggestions.append(correct_day)
+    if len(suggestions) == 1:
+        print(f"Похоже, ты имел в виду '{suggestions[0]}'. Подтвердить? (да/нет)")
+        confirm = input().strip().lower()
+        if confirm == "да":
+            day = suggestions[0]
+        else:
+            return  # отменяем код
+    elif len(suggestions) > 1:
+        print(f"Не понял день. Возможные варианты: {', '.join(suggestions)}. Попробуй ещё раз.")
+        return  # Если совпадений 0 — ничего не делаем, дальше сработает проверка if day not in rates
     hours = parse_hours(text)
     if hours is None:
         print("Не понял введите число")
@@ -54,10 +69,12 @@ def make_report(shifts, rates):
         return "Смен пока нет"
     total_hours = 0
     dear_shifts = []  # дорогие смены
+    long_shifts = []  # длинные смены более 8 ч
     total_pay = 0
     for day, hours in shifts.items():
         total_hours += hours
         if hours > 8:
+            long_shifts.append(day)  # добавляем длинные смены
             overtime = hours - 8
             total_pay += overtime * 2 * rates[day] + 8 * rates[day]
         else:
@@ -67,8 +84,8 @@ def make_report(shifts, rates):
             dear_shifts.append(day)
     return (f"Всего отработано часов: {total_hours}\n"
             f"Денег заработано: {total_pay} рублей\n"
+            f"Длинные смены (больше 8 ч): {', '.join(long_shifts) if long_shifts else 'нет'}\n"
             f"Дни со ставкой выше 330 руб/час: {', '.join(dear_shifts)}")
-
 
 
 while True:
