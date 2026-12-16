@@ -1,4 +1,5 @@
 import os
+import random
 
 FILENAME = "vocab.txt"
 
@@ -62,7 +63,10 @@ print("-" * 20)
 correct = 0
 total = 0
 
-for word, translation in vocab.items():
+world_list = list(vocab.items())
+random.shuffle(world_list)
+
+for word, translation in world_list:
     print(f"Как будет '{word}' по-русски?")
     user_answer = input("Твой вариант: ").strip().lower()
 

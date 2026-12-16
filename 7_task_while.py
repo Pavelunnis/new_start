@@ -59,3 +59,37 @@ while True:
     else:
         print("Не понял команду")
 
+
+while True:
+    numbers = int(input("Введите число: "))
+    if numbers == 0:
+        break
+    print(numbers)
+
+report_number = 0
+N = n = int(input("Введите число: "))
+
+
+
+while n > 1:
+    n = n / 2
+    report_number += 1
+
+print(f"Число {N} делится на 2 - {report_number} раз")
+
+
+
+total_counter = 0
+secret = int(input("Введите секретное число: "))
+while True:
+    numbers = int(input("Напиши число, которое я загадал: "))
+    if numbers > secret:
+        print("Ваше число больше задуманного")
+        total_counter += 1
+    elif numbers < secret:
+        print("Ваше число меньше задуманного")
+
+    else:
+        total_counter += 1
+        print(f"Вы угадали число: {numbers}. Попыток: {total_counter}")
+        break
