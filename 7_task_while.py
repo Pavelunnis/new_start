@@ -93,3 +93,17 @@ while True:
         total_counter += 1
         print(f"Вы угадали число: {numbers}. Попыток: {total_counter}")
         break
+
+number = 2
+while number <= 20:
+    print(number)
+    number += 2
+
+
+word = ""
+imp_number = 0
+while imp_number < 5:
+    letter = input("Введите букву: ")
+    word = word + letter
+    imp_number += 1
+print(word)
